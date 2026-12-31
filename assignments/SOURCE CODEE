@@ -1,0 +1,147 @@
+import math
+
+print("======================================")
+print(" CSA0607 - DAA ASSIGNMENT")
+print(" SHOPSPHERE SCALABILITY AUDIT")
+print("======================================")
+
+
+# M1: Duplicate Listing Detector
+print("\n----- M1: DUPLICATE LISTING DETECTOR -----")
+
+products = [
+    ("Mobile", "Amazon"),
+    ("Laptop", "Flipkart"),
+    ("Mobile", "Amazon"),
+    ("Headphones", "Amazon")
+]
+
+count = 0
+duplicates = 0
+
+for i in range(len(products) - 1):
+    for j in range(i + 1, len(products)):
+        count += 1
+        if products[i] == products[j]:
+            print("Duplicate found:", products[j])
+            duplicates += 1
+
+print("Total comparisons:", count)
+print("Total duplicates:", duplicates)
+print("Time Complexity: O(n^2)")
+
+
+# M2: API Rate Limiter
+print("\n----- M2: API RATE LIMITER -----")
+
+n = 16
+i = 1
+count = 0
+
+while i < n:
+    count += i
+    i *= 2
+
+print("Number of requests:", n)
+print("Total Audit operations:", count)
+print("Time Complexity: O(n)")
+
+
+# M3: Product Search
+print("\n----- M3: PRODUCT SEARCH -----")
+
+a = [10, 20, 30, 40, 50]
+key = 30
+
+print("Product IDs:", a)
+print("Search key:", key)
+
+# Linear Search
+count = 0
+found = False
+
+for x in a:
+    count += 1
+    if x == key:
+        found = True
+        break
+
+if found:
+    print("Linear Search: Product found")
+else:
+    print("Linear Search: Product not found")
+
+print("Linear Search comparisons:", count)
+
+# Binary Search
+b = sorted(a)
+low = 0
+high = len(b) - 1
+count = 0
+found = False
+
+while low <= high:
+    mid = (low + high) // 2
+    count += 1
+
+    if b[mid] == key:
+        found = True
+        break
+    elif b[mid] < key:
+        low = mid + 1
+    else:
+        high = mid - 1
+
+if found:
+    print("Binary Search: Product found")
+else:
+    print("Binary Search: Product not found")
+
+print("Binary Search comparisons:", count)
+print("Linear Search: O(n)")
+print("Binary Search: O(log n)")
+
+
+# M4: Recommendation Engine
+print("\n----- M4: RECOMMENDATION ENGINE -----")
+
+n = 8
+logn = int(math.log2(n))
+
+current = 2 * n * n - n
+proposed = n * (logn + 1)
+
+print("Number of records:", n)
+
+print("\nCurrent Design:")
+print("Total operations:", current)
+print("Time Complexity: O(n^2)")
+
+print("\nProposed Design:")
+print("Total operations:", proposed)
+print("Time Complexity: O(n log n)")
+
+
+# M5: Sales Analytics Engine
+print("\n----- M5: SALES ANALYTICS ENGINE -----")
+
+n = 8
+logn = math.log2(n)
+
+operations = n * (1 + logn * (logn + 1) / 2)
+report = 3 * n**2 + 10 * n * logn + 50
+
+print("Number of sales records:", n)
+
+print("\nSales Analytics:")
+print("Estimated operations:", round(operations))
+print("Time Complexity: O(n log^2 n)")
+
+print("\nReport Generator:")
+print("Total operations:", round(report))
+print("Time Complexity: O(n^2)")
+
+
+print("\n======================================")
+print(" ALL FIVE MODULES EXECUTED SUCCESSFULLY")
+print("======================================")
